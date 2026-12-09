@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Since 1967 — GS Caltex's Growth &amp; Performance</title>
-<meta name="description" content="59 years growing alongside Korea's economy — GS Caltex's growth curve and financial performance">
+<meta name="description" content="Marking our 60th anniversary — 60 years growing alongside Korea's economy — GS Caltex's growth curve and financial performance">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GS Caltex Business Story">
 <meta property="og:title" content="Since 1967 — GS Caltex's Growth &amp; Performance">
-<meta property="og:description" content="59 years growing alongside Korea's economy — GS Caltex's growth curve and financial performance">
+<meta property="og:description" content="Marking our 60th anniversary — 60 years growing alongside Korea's economy — GS Caltex's growth curve and financial performance">
 <meta property="og:url" content="https://gsc-business-story.vercel.app/en/company">
-<meta property="og:image" content="https://gsc-business-story.vercel.app/og/og-main.jpg">
+<meta property="og:image" content="https://gsc-business-story.vercel.app/og/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
@@ -63,6 +63,12 @@ body {
   font-size: 0.85rem; letter-spacing: 0.18em; color: #fff;
   text-decoration: none;
 }
+.topbar .brand { position: relative; display: inline-flex; align-items: center; transition: opacity .25s, transform .3s cubic-bezier(.2,.7,.2,1); }
+.topbar .brand::before { content: "←"; display: inline-block; width: 0; opacity: 0; overflow: hidden; transform: translateX(6px); transition: width .3s cubic-bezier(.2,.7,.2,1), opacity .25s, transform .3s cubic-bezier(.2,.7,.2,1); }
+.topbar .brand::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: currentColor; opacity: .5; transform-origin: left; transition: opacity .3s, height .3s; }
+.topbar .brand:hover::before, .topbar .brand:focus-visible::before { width: 1.4em; opacity: 1; transform: none; }
+.topbar .brand:hover::after, .topbar .brand:focus-visible::after { opacity: 1; height: 2px; }
+.topbar .brand:focus-visible { outline: none; }
 .topbar .chapter { font-family: var(--font-mono); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.2em; color: #fff; opacity: .7; }
 .tb-right { display: flex; align-items: center; gap: 16px; }
 .lang-sw { display: inline-flex; border: 1px solid rgba(255,255,255,.45); font-family: var(--font-mono); font-weight: 500; font-size: .64rem; letter-spacing: .06em; }
@@ -292,22 +298,38 @@ tbody tr.row-accent td { color: var(--c4); }
   .lang-sw a { padding-top: 8px; padding-bottom: 8px; }
 }
 </style>
+<style id="tb-chapter">
+.topbar .chapter { opacity: 1; color: #111; background: #E0A63E; padding: 5px 10px 4px; border-radius: 2px; font-weight: 600; letter-spacing: .18em; line-height: 1; }
+</style>
+<style id="tb-solid">
+.topbar { mix-blend-mode: normal; background: #0A0B0D; border-bottom: 1px solid rgba(237,232,220,.10); padding-top: 14px; padding-bottom: 14px; gap: 16px; }
+.topbar .brand { white-space: nowrap; }
+.topbar .chapter { white-space: nowrap; }
+@media (max-width: 640px) {
+  .topbar { padding: 10px 16px; gap: 10px; }
+  .topbar .brand { font-size: .72rem; letter-spacing: .12em; }
+  .topbar .brand .b-sub { display: none; }
+  .tb-right { gap: 8px; }
+  .topbar .chapter { display: inline-block; font-size: .58rem; letter-spacing: .1em; padding: 5px 7px 4px; }
+  .lang-sw a { padding: 6px 6px; }
+}
+</style>
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="/en">GS CALTEX — BUSINESS</a>
-  <span class="tb-right"><span class="chapter">COMPANY</span><span class="lang-sw"><a href="/company">KR</a><a href="/en/company" aria-current="page">EN</a><a href="/zh/company">中</a><a href="/ja/company">日</a></span></span>
+  <a class="brand" href="/en">GS CALTEX<span class="b-sub">&nbsp;— BUSINESS STORY</span></a>
+  <span class="tb-right"><span class="chapter">GROWTH &amp; PERFORMANCE</span><span class="lang-sw"><a href="/company">KR</a><a href="/en/company" aria-current="page">EN</a><a href="/zh/company">中</a><a href="/ja/company">日</a></span></span>
 </header>
 
 <!-- ========== HERO ========== -->
 <section class="hero section">
   <div class="inner">
     <p class="label hero-eyebrow" data-in>GS CALTEX — GROWTH &amp; PERFORMANCE</p>
-    <h1 class="hero-title" aria-label="SINCE 1967 — 59 Years of Growth and Change">
+    <h1 class="hero-title" aria-label="SINCE 1967 — 60 Years of Growth and Change">
       <span class="row"><span data-hero-row>SINCE</span></span>
       <span class="row row--yr"><span data-hero-row>1967</span></span>
-      <span class="row row--kr"><span data-hero-row>59 Years of Growth and Change</span></span>
+      <span class="row row--kr"><span data-hero-row>60 Years of Growth and Change</span></span>
     </h1>
     <p class="hero-sub" data-in>
       GS Caltex was established in 1967 as Korea's first privately owned oil refining company.
@@ -328,7 +350,7 @@ tbody tr.row-accent td { color: var(--c4); }
         <p class="s">Refining begins at 60,000 bbl/day</p>
       </div>
       <div class="cell">
-        <p class="d">2026 — TODAY</p>
+        <p class="d">2027 — TODAY</p>
         <p class="t">800,000 barrels a day</p>
         <p class="s">World's 4th-largest single refinery</p>
       </div>
@@ -493,15 +515,8 @@ tbody tr.row-accent td { color: var(--c4); }
 
 <!-- ========== Outro ========== -->
 <footer class="outro inner">
-  <p class="label" data-reveal>NEXT — BUSINESS</p>
-  <h2 data-reveal>A legacy of growth<br><em>leading to GS Caltex's businesses</em></h2>
-  <p class="start" data-reveal>
-    Since entering the refining business in 1967, GS Caltex has expanded into aromatics, olefins, polymers, base oils, and lubricants.
-    The next chapter looks at the main businesses and production processes that turn crude oil into energy and various materials.
-  </p>
   <div class="cta-row" data-reveal>
-    <a class="cta-btn" href="/en"><span class="t">From Crude Oil to Energy &amp; Materials</span><span class="e">Business Story →</span></a>
-    <a class="cta-btn cta-btn--ghost" href="/en/menu"><span class="t">Full Index</span><span class="e">Index</span></a>
+    <a class="cta-btn" href="/en"><span class="t">Back to Main Page</span><span class="e">← Home</span></a>
   </div>
 </footer>
 
@@ -658,7 +673,7 @@ gsap.from('[data-in]', { opacity: 0, y: 24, duration: 1, stagger: 0.1, ease: 'po
 document.querySelectorAll('[data-reveal]').forEach(el => {
   gsap.from(el, {
     opacity: 0, y: 40, duration: 1, ease: 'power3.out',
-    scrollTrigger: { trigger: el, start: 'top 88%' }
+    scrollTrigger: { trigger: el, start: 'top 92%' }
   });
 });
 

@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>1967年から — GSカルテックスの成長と経営実績</title>
-<meta name="description" content="韓国経済とともに歩んだ59年 — GSカルテックスの成長曲線と財務実績">
+<meta name="description" content="創立60周年 — 韓国経済とともに歩んだ60年 — GSカルテックスの成長曲線と財務実績">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GS Caltex Business Story">
 <meta property="og:title" content="1967年から — GSカルテックスの成長と経営実績">
-<meta property="og:description" content="韓国経済とともに歩んだ59年 — GSカルテックスの成長曲線と財務実績">
+<meta property="og:description" content="創立60周年 — 韓国経済とともに歩んだ60年 — GSカルテックスの成長曲線と財務実績">
 <meta property="og:url" content="https://gsc-business-story.vercel.app/ja/company">
-<meta property="og:image" content="https://gsc-business-story.vercel.app/og/og-main.jpg">
+<meta property="og:image" content="https://gsc-business-story.vercel.app/og/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
@@ -63,6 +63,12 @@ body {
   font-size: 0.85rem; letter-spacing: 0.18em; color: #fff;
   text-decoration: none;
 }
+.topbar .brand { position: relative; display: inline-flex; align-items: center; transition: opacity .25s, transform .3s cubic-bezier(.2,.7,.2,1); }
+.topbar .brand::before { content: "←"; display: inline-block; width: 0; opacity: 0; overflow: hidden; transform: translateX(6px); transition: width .3s cubic-bezier(.2,.7,.2,1), opacity .25s, transform .3s cubic-bezier(.2,.7,.2,1); }
+.topbar .brand::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: currentColor; opacity: .5; transform-origin: left; transition: opacity .3s, height .3s; }
+.topbar .brand:hover::before, .topbar .brand:focus-visible::before { width: 1.4em; opacity: 1; transform: none; }
+.topbar .brand:hover::after, .topbar .brand:focus-visible::after { opacity: 1; height: 2px; }
+.topbar .brand:focus-visible { outline: none; }
 .topbar .chapter { font-family: var(--font-mono); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.2em; color: #fff; opacity: .7; }
 .tb-right { display: flex; align-items: center; gap: 16px; }
 .lang-sw { display: inline-flex; border: 1px solid rgba(255,255,255,.45); font-family: var(--font-mono); font-weight: 500; font-size: .64rem; letter-spacing: .06em; }
@@ -292,12 +298,28 @@ tbody tr.row-accent td { color: var(--c4); }
   .lang-sw a { padding-top: 8px; padding-bottom: 8px; }
 }
 </style>
+<style id="tb-chapter">
+.topbar .chapter { opacity: 1; color: #111; background: #E0A63E; padding: 5px 10px 4px; border-radius: 2px; font-weight: 600; letter-spacing: .18em; line-height: 1; }
+</style>
+<style id="tb-solid">
+.topbar { mix-blend-mode: normal; background: #0A0B0D; border-bottom: 1px solid rgba(237,232,220,.10); padding-top: 14px; padding-bottom: 14px; gap: 16px; }
+.topbar .brand { white-space: nowrap; }
+.topbar .chapter { white-space: nowrap; }
+@media (max-width: 640px) {
+  .topbar { padding: 10px 16px; gap: 10px; }
+  .topbar .brand { font-size: .72rem; letter-spacing: .12em; }
+  .topbar .brand .b-sub { display: none; }
+  .tb-right { gap: 8px; }
+  .topbar .chapter { display: inline-block; font-size: .58rem; letter-spacing: .1em; padding: 5px 7px 4px; }
+  .lang-sw a { padding: 6px 6px; }
+}
+</style>
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="/ja">GS CALTEX — BUSINESS</a>
-  <span class="tb-right"><span class="chapter">COMPANY</span><span class="lang-sw"><a href="/company">KR</a><a href="/en/company">EN</a><a href="/zh/company">中</a><a href="/ja/company" aria-current="page">日</a></span></span>
+  <a class="brand" href="/ja">GS CALTEX<span class="b-sub">&nbsp;— BUSINESS STORY</span></a>
+  <span class="tb-right"><span class="chapter">GROWTH &amp; PERFORMANCE</span><span class="lang-sw"><a href="/company">KR</a><a href="/en/company">EN</a><a href="/zh/company">中</a><a href="/ja/company" aria-current="page">日</a></span></span>
 </header>
 
 <!-- ========== HERO ========== -->
@@ -327,7 +349,7 @@ tbody tr.row-accent td { color: var(--c4); }
         <p class="s">一日あたり6万バレルの処理能力で操業を開始</p>
       </div>
       <div class="cell">
-        <p class="d">2026 — TODAY</p>
+        <p class="d">2027 — TODAY</p>
         <p class="t">日量80万バレル</p>
         <p class="s">単一の石油精製工場として世界第4位</p>
       </div>
@@ -490,15 +512,8 @@ tbody tr.row-accent td { color: var(--c4); }
 
 <!-- ========== Outro ========== -->
 <footer class="outro inner">
-  <p class="label" data-reveal>NEXT — BUSINESS</p>
-  <h2 data-reveal>成長の歩みから<br><em>GS Caltexの事業へ</em></h2>
-  <p class="start" data-reveal>
-    1967年に石油精製から始まったGS Caltexの事業は、芳香族・オレフィン・ポリマー・ベースオイル・潤滑油などへと拡大してきました。
-    次の章では、原油が多様なエネルギーと素材へとつながるGS Caltexの主要事業と生産工程をご紹介します。
-  </p>
   <div class="cta-row" data-reveal>
-    <a class="cta-btn" href="/ja"><span class="t">原油からエネルギーと素材まで</span><span class="e">From Crude Oil to Energy &amp; Materials →</span></a>
-    <a class="cta-btn cta-btn--ghost" href="/ja/menu"><span class="t">全体目次</span><span class="e">Index</span></a>
+    <a class="cta-btn" href="/ja"><span class="t">メインページに戻る</span><span class="e">← Home</span></a>
   </div>
 </footer>
 
@@ -655,7 +670,7 @@ gsap.from('[data-in]', { opacity: 0, y: 24, duration: 1, stagger: 0.1, ease: 'po
 document.querySelectorAll('[data-reveal]').forEach(el => {
   gsap.from(el, {
     opacity: 0, y: 40, duration: 1, ease: 'power3.out',
-    scrollTrigger: { trigger: el, start: 'top 88%' }
+    scrollTrigger: { trigger: el, start: 'top 92%' }
   });
 });
 

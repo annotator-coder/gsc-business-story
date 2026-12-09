@@ -11,7 +11,7 @@
 <meta property="og:title" content="原油からエネルギーと素材まで — GS Caltex ビジネス">
 <meta property="og:description" content="製油を基盤に石油化学・ベースオイル・潤滑油まで — GS Caltex ビジネスストーリー">
 <meta property="og:url" content="https://gsc-business-story.vercel.app/ja">
-<meta property="og:image" content="https://gsc-business-story.vercel.app/og/og-main.jpg">
+<meta property="og:image" content="https://gsc-business-story.vercel.app/og/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ja_JP">
@@ -63,6 +63,12 @@ body {
   font-size: 0.85rem; letter-spacing: 0.18em; color: #fff;
   text-decoration: none;
 }
+.topbar .brand { position: relative; display: inline-flex; align-items: center; transition: opacity .25s, transform .3s cubic-bezier(.2,.7,.2,1); }
+.topbar .brand::before { content: "←"; display: inline-block; width: 0; opacity: 0; overflow: hidden; transform: translateX(6px); transition: width .3s cubic-bezier(.2,.7,.2,1), opacity .25s, transform .3s cubic-bezier(.2,.7,.2,1); }
+.topbar .brand::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: currentColor; opacity: .5; transform-origin: left; transition: opacity .3s, height .3s; }
+.topbar .brand:hover::before, .topbar .brand:focus-visible::before { width: 1.4em; opacity: 1; transform: none; }
+.topbar .brand:hover::after, .topbar .brand:focus-visible::after { opacity: 1; height: 2px; }
+.topbar .brand:focus-visible { outline: none; }
 .topbar .chapter { font-family: var(--font-mono); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.2em; color: #fff; opacity: .7; }
 .tb-right { display: flex; align-items: center; gap: 16px; }
 .lang {
@@ -403,12 +409,46 @@ body {
 .label--lg { font-family: var(--font-kr); font-size: clamp(1.2rem, 1.9vw, 1.65rem); font-weight: 700; letter-spacing: .02em; color: var(--ink); }
 .index-head { font-family: var(--font-en); font-variation-settings: "wdth" 75, "wght" 800; font-weight: 800; font-size: clamp(3.4rem, 9vw, 7.5rem); line-height: .9; letter-spacing: .01em; color: var(--ink); margin-bottom: 7vh; }
 </style>
+<style id="tb-chapter">
+.topbar .chapter { opacity: 1; color: #111; background: #E0A63E; padding: 5px 10px 4px; border-radius: 2px; font-weight: 600; letter-spacing: .18em; line-height: 1; }
+</style>
+<style id="tb-solid">
+.topbar { mix-blend-mode: normal; background: #0A0B0D; border-bottom: 1px solid rgba(237,232,220,.10); padding-top: 14px; padding-bottom: 14px; gap: 16px; }
+.topbar .brand { white-space: nowrap; }
+.topbar .chapter { white-space: nowrap; }
+@media (max-width: 640px) {
+  .topbar { padding: 10px 16px; gap: 10px; }
+  .topbar .brand { font-size: .72rem; letter-spacing: .12em; }
+  .topbar .brand .b-sub { display: none; }
+  .tb-right { gap: 8px; }
+  .topbar .chapter { display: inline-block; font-size: .58rem; letter-spacing: .1em; padding: 5px 7px 4px; }
+  .lang-sw a { padding: 6px 6px; }
+}
+</style>
+<style id="index-compact">
+.chapters { padding: 10vh 0 18vh; }
+.index-head { font-size: clamp(2.2rem, 4.6vw, 3.8rem); margin-bottom: 4vh; }
+.ch-row { padding: clamp(10px, 1.6vh, 16px) 0 clamp(10px, 1.6vh, 16px) clamp(28px, 4vw, 48px); gap: clamp(12px, 2.4vw, 32px); }
+.ch-row .dot { left: calc(-1 * clamp(28px, 4vw, 48px) + 3px); width: 9px; height: 9px; transform: translate(-3.5px, -50%); }
+.ch-row .no { font-size: clamp(1.5rem, 2.8vw, 2.4rem); }
+.ch-row .body .name { gap: 12px; }
+.ch-row .body .kr { font-size: clamp(1.15rem, 1.8vw, 1.55rem); }
+.ch-row .body .en { font-size: .66rem; }
+.ch-row .body .log { margin-top: 4px; font-size: clamp(.84rem, 1vw, .94rem); }
+.ch-row .body .stat { margin-top: 5px; font-size: .7rem; }
+.ch-row .motif svg { width: clamp(44px, 4.4vw, 60px); }
+.ch-row { grid-template-columns: clamp(52px, 5vw, 72px) minmax(0, 1fr) clamp(48px, 5vw, 72px); }
+.ch-row .body .log { max-width: 60em; line-height: 1.5; }
+.ch-row .body .name { line-height: 1.2; }
+@media (max-width: 820px) { .ch-row { grid-template-columns: 44px minmax(0,1fr); } }
+@media (max-width: 560px) { .ch-row .body .log { display: none; } .ch-row .no { font-size: 1.4rem; } .ch-row .body .stat { margin-top: 3px; } }
+</style>
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="/ja">GS CALTEX — BUSINESS</a>
-  <span class="tb-right"><span class="chapter">JOURNEY</span><span class="lang-sw"><a href="/">KR</a><a href="/en">EN</a><a href="/zh">中</a><a href="/ja" aria-current="page">日</a></span></span>
+  <a class="brand" href="/ja">GS CALTEX<span class="b-sub">&nbsp;— BUSINESS STORY</span></a>
+  <span class="tb-right"><span class="chapter">Main Page</span><span class="lang-sw"><a href="/">KR</a><a href="/en">EN</a><a href="/zh">中</a><a href="/ja" aria-current="page">日</a></span></span>
 </header>
 
 <!-- ========== HERO ========== -->
@@ -441,7 +481,7 @@ body {
   <span class="inner bridge-inner">
     <span class="bridge-l">
       <span class="label">SINCE 1967 — GROWTH &amp; PERFORMANCE</span>
-      <span class="bridge-h">韓国経済とともに歩んできた<em>59年</em></span>
+      <span class="bridge-h">創立60周年、韓国経済とともに歩んできた<em>60年</em></span>
       <span class="bridge-p">1967年、韓国初の民間石油精製会社として発足したGS Caltexは、継続的な投資と事業拡大を通じて成長してきました。1969年に日量6万バレルで始まった原油精製能力は、現在では日量80万バレルにまで拡大し、石油精製を基盤に、石油化学・ベースオイル・潤滑油へと事業領域を広げてきました。</span>
     </span>
     <span class="bridge-r">
@@ -535,7 +575,7 @@ body {
         </a>
         <!-- 일상 -->
         <g id="everyday" opacity="0">
-          <rect x="100" y="700" width="600" height="64" stroke="#55524B" stroke-width="1" stroke-dasharray="4 7"/>
+          <rect x="100" y="700" width="600" height="64" stroke="#F2EEE6" stroke-width="1.2"/>
           <text class="cn-name" x="400" y="729" text-anchor="middle" style="font-size:17px">日常 — 燃料 · 衣類 · 容器 · エンジン</text>
           <text class="cn-en" x="400" y="750" text-anchor="middle">EVERYDAY</text>
         </g>
@@ -650,15 +690,6 @@ body {
   </div>
 </section>
 
-<!-- ========== 아우트로 ========== -->
-<footer class="outro inner">
-  <p class="start" data-reveal>この旅は、<a href="/ja/process">原油埠頭</a>から始まります。目次からご覧になりたい方は、<a href="/ja/menu">インデックス</a>へ。</p>
-  <a class="cta-btn" href="/ja/process" data-reveal><span class="t">生産工程から始める</span><span class="e">CH.00 — PROCESS MAP →</span></a>
-  <p class="footer-note" data-reveal>
-    DATA — <a href="https://www.gscaltex.com/kr/business" target="_blank" rel="noopener">gscaltex.com/kr/business</a> · GS Caltex Sustainability Report 2025 · gspolymer.com · kixxoil.com · GS Caltex Media Hub<br>
-    PHOTO — <a href="https://gscaltexmediahub.com/gsc-exhibition/" target="_blank" rel="noopener">GS Caltex Media Hub photo exhibition</a>
-  </p>
-</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
@@ -776,14 +807,14 @@ gsap.to('.hero-content', {
 /* ============ 스파인 ============ */
 gsap.to('[data-spine]', {
   scaleY: 1, ease: 'none',
-  scrollTrigger: { trigger: '.chapters', start: 'top 60%', end: 'bottom 70%', scrub: 0.4 }
+  scrollTrigger: { trigger: '.chapters', start: 'top 60%', end: 'bottom bottom', scrub: 0.4 }
 });
 
 /* ============ 공통 리빌 ============ */
 document.querySelectorAll('[data-reveal]').forEach(el => {
   gsap.from(el, {
     opacity: 0, y: 44, duration: 1, ease: 'power3.out',
-    scrollTrigger: { trigger: el, start: 'top 85%' }
+    scrollTrigger: { trigger: el, start: 'top 92%' }
   });
 });
 

@@ -62,6 +62,12 @@ body {
   font-size: 0.85rem; letter-spacing: 0.18em; color: #fff;
   text-decoration: none;
 }
+.topbar .brand { position: relative; display: inline-flex; align-items: center; transition: opacity .25s, transform .3s cubic-bezier(.2,.7,.2,1); }
+.topbar .brand::before { content: "←"; display: inline-block; width: 0; opacity: 0; overflow: hidden; transform: translateX(6px); transition: width .3s cubic-bezier(.2,.7,.2,1), opacity .25s, transform .3s cubic-bezier(.2,.7,.2,1); }
+.topbar .brand::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: currentColor; opacity: .5; transform-origin: left; transition: opacity .3s, height .3s; }
+.topbar .brand:hover::before, .topbar .brand:focus-visible::before { width: 1.4em; opacity: 1; transform: none; }
+.topbar .brand:hover::after, .topbar .brand:focus-visible::after { opacity: 1; height: 2px; }
+.topbar .brand:focus-visible { outline: none; }
 .topbar .chapter { font-family: var(--font-mono); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.2em; color: #fff; opacity: .7; }
 .tb-right { display: flex; align-items: center; gap: 16px; }
 .lang {
@@ -203,11 +209,27 @@ body {
   .lang-sw a { padding-top: 8px; padding-bottom: 8px; }
 }
 </style>
+<style id="tb-chapter">
+.topbar .chapter { opacity: 1; color: #111; background: #E0A63E; padding: 5px 10px 4px; border-radius: 2px; font-weight: 600; letter-spacing: .18em; line-height: 1; }
+</style>
+<style id="tb-solid">
+.topbar { mix-blend-mode: normal; background: #0A0B0D; border-bottom: 1px solid rgba(237,232,220,.10); padding-top: 14px; padding-bottom: 14px; gap: 16px; }
+.topbar .brand { white-space: nowrap; }
+.topbar .chapter { white-space: nowrap; }
+@media (max-width: 640px) {
+  .topbar { padding: 10px 16px; gap: 10px; }
+  .topbar .brand { font-size: .72rem; letter-spacing: .12em; }
+  .topbar .brand .b-sub { display: none; }
+  .tb-right { gap: 8px; }
+  .topbar .chapter { display: inline-block; font-size: .58rem; letter-spacing: .1em; padding: 5px 7px 4px; }
+  .lang-sw a { padding: 6px 6px; }
+}
+</style>
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="/en">GS CALTEX — BUSINESS</a>
+  <a class="brand" href="/en">GS CALTEX<span class="b-sub">&nbsp;— BUSINESS STORY</span></a>
   <span class="tb-right"><span class="chapter">INDEX</span><span class="lang-sw"><a href="/menu">KR</a><a href="/en/menu" aria-current="page">EN</a><a href="/zh/menu">中</a><a href="/ja/menu">日</a></span></span>
 </header>
 
@@ -291,7 +313,7 @@ body {
     <span class="no">GS</span>
     <span class="body">
       <span class="name"><span class="kr">Growth &amp; Performance</span></span>
-      <span class="log">59 years since its 1967 founding, from 60,000 barrels a day — a growth curve that tracks Korea's economy, with key financial results</span>
+      <span class="log">60 years since its 1967 founding, from 60,000 barrels a day — a growth curve that tracks Korea's economy, with key financial results</span>
     </span>
     <span class="stat">Revenue ₩44.6T · Debt ratio 60.5% · Credit rating AA+</span>
   </a>

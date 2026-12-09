@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>1967년부터 — GS칼텍스의 성장과 경영 실적</title>
-<meta name="description" content="한국 경제와 나란히 자란 59년 — GS칼텍스의 성장 곡선과 재무 성과">
+<meta name="description" content="창립 60주년 — 한국 경제와 나란히 자란 60년 — GS칼텍스의 성장 곡선과 재무 성과">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GS Caltex Business Story">
 <meta property="og:title" content="1967년부터 — GS칼텍스의 성장과 경영 실적">
-<meta property="og:description" content="한국 경제와 나란히 자란 59년 — GS칼텍스의 성장 곡선과 재무 성과">
+<meta property="og:description" content="창립 60주년 — 한국 경제와 나란히 자란 60년 — GS칼텍스의 성장 곡선과 재무 성과">
 <meta property="og:url" content="https://gsc-business-story.vercel.app/company">
-<meta property="og:image" content="https://gsc-business-story.vercel.app/og/og-main.jpg">
+<meta property="og:image" content="https://gsc-business-story.vercel.app/og/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="ko_KR">
@@ -63,6 +63,12 @@ body {
   font-size: 0.85rem; letter-spacing: 0.18em; color: #fff;
   text-decoration: none;
 }
+.topbar .brand { position: relative; display: inline-flex; align-items: center; transition: opacity .25s, transform .3s cubic-bezier(.2,.7,.2,1); }
+.topbar .brand::before { content: "←"; display: inline-block; width: 0; opacity: 0; overflow: hidden; transform: translateX(6px); transition: width .3s cubic-bezier(.2,.7,.2,1), opacity .25s, transform .3s cubic-bezier(.2,.7,.2,1); }
+.topbar .brand::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1px; background: currentColor; opacity: .5; transform-origin: left; transition: opacity .3s, height .3s; }
+.topbar .brand:hover::before, .topbar .brand:focus-visible::before { width: 1.4em; opacity: 1; transform: none; }
+.topbar .brand:hover::after, .topbar .brand:focus-visible::after { opacity: 1; height: 2px; }
+.topbar .brand:focus-visible { outline: none; }
 .topbar .chapter { font-family: var(--font-mono); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.2em; color: #fff; opacity: .7; }
 .tb-right { display: flex; align-items: center; gap: 16px; }
 .lang-sw { display: inline-flex; border: 1px solid rgba(255,255,255,.45); font-family: var(--font-mono); font-weight: 500; font-size: .64rem; letter-spacing: .06em; }
@@ -292,12 +298,28 @@ tbody tr.row-accent td { color: var(--c4); }
   .lang-sw a { padding-top: 8px; padding-bottom: 8px; }
 }
 </style>
+<style id="tb-chapter">
+.topbar .chapter { opacity: 1; color: #111; background: #E0A63E; padding: 5px 10px 4px; border-radius: 2px; font-weight: 600; letter-spacing: .18em; line-height: 1; }
+</style>
+<style id="tb-solid">
+.topbar { mix-blend-mode: normal; background: #0A0B0D; border-bottom: 1px solid rgba(237,232,220,.10); padding-top: 14px; padding-bottom: 14px; gap: 16px; }
+.topbar .brand { white-space: nowrap; }
+.topbar .chapter { white-space: nowrap; }
+@media (max-width: 640px) {
+  .topbar { padding: 10px 16px; gap: 10px; }
+  .topbar .brand { font-size: .72rem; letter-spacing: .12em; }
+  .topbar .brand .b-sub { display: none; }
+  .tb-right { gap: 8px; }
+  .topbar .chapter { display: inline-block; font-size: .58rem; letter-spacing: .1em; padding: 5px 7px 4px; }
+  .lang-sw a { padding: 6px 6px; }
+}
+</style>
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="/">GS CALTEX — BUSINESS</a>
-  <span class="tb-right"><span class="chapter">COMPANY / 성장</span><span class="lang-sw"><a href="/company" aria-current="page">KR</a><a href="/en/company">EN</a><a href="/zh/company">中</a><a href="/ja/company">日</a></span></span>
+  <a class="brand" href="/">GS CALTEX<span class="b-sub">&nbsp;— BUSINESS STORY</span></a>
+  <span class="tb-right"><span class="chapter">GROWTH &amp; PERFORMANCE</span><span class="lang-sw"><a href="/company" aria-current="page">KR</a><a href="/en/company">EN</a><a href="/zh/company">中</a><a href="/ja/company">日</a></span></span>
 </header>
 
 <!-- ========== HERO ========== -->
@@ -328,7 +350,7 @@ tbody tr.row-accent td { color: var(--c4); }
         <p class="s">하루 6만 배럴 규모로 원유정제 시작</p>
       </div>
       <div class="cell">
-        <p class="d">2026 — TODAY</p>
+        <p class="d">2027 — TODAY</p>
         <p class="t">하루 80만 배럴</p>
         <p class="s">단일 정유공장 기준 세계 4위 규모의 원유정제시설</p>
       </div>
@@ -492,16 +514,8 @@ tbody tr.row-accent td { color: var(--c4); }
 
 <!-- ========== 아우트로 ========== -->
 <footer class="outro inner">
-  <p class="label" data-reveal>NEXT — BUSINESS</p>
-  <h2 data-reveal>성장의 발자취에서<br><em>GS칼텍스의 사업으로</em></h2>
-  <p class="start" data-reveal>
-    1967년 정유에서 시작한 GS칼텍스의 사업은 방향족·올레핀·폴리머·베이스오일·윤활유 등으로
-    확장되어 왔습니다. 다음 장에서는 원유가 다양한 에너지와 소재로 이어지는 GS칼텍스의
-    주요 사업과 생산공정을 살펴봅니다.
-  </p>
   <div class="cta-row" data-reveal>
-    <a class="cta-btn" href="/"><span class="t">원유에서 에너지와 소재까지</span><span class="e">From Crude Oil to Energy &amp; Materials →</span></a>
-    <a class="cta-btn cta-btn--ghost" href="/menu"><span class="t">전체 목차</span><span class="e">Index</span></a>
+    <a class="cta-btn" href="/"><span class="t">메인페이지로 돌아가기</span><span class="e">← Home</span></a>
   </div>
 </footer>
 
@@ -658,7 +672,7 @@ gsap.from('[data-in]', { opacity: 0, y: 24, duration: 1, stagger: 0.1, ease: 'po
 document.querySelectorAll('[data-reveal]').forEach(el => {
   gsap.from(el, {
     opacity: 0, y: 40, duration: 1, ease: 'power3.out',
-    scrollTrigger: { trigger: el, start: 'top 88%' }
+    scrollTrigger: { trigger: el, start: 'top 92%' }
   });
 });
 
